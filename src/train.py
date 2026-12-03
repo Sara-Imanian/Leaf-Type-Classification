@@ -8,6 +8,8 @@ import numpy as np
 
 from dataset import load_dataset
 
+import joblib
+from pathlib import Path
 
 def train_model():
     X,y, groups = load_dataset()
@@ -32,13 +34,16 @@ def train_model():
     print('scores:', scores)
     print("mean accuracy:", scores.mean())
 
-    return 
+    
 
+   
+    pipe.fit(X, y)
 
+    Path("models").mkdir(exist_ok=True)
+    joblib.dump(pipe, "models/leaf_svm.joblib")
+    print("model saved:", pipe.classes_)
 
-
-
-
+    return
 
 
 

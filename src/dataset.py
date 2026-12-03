@@ -1,7 +1,7 @@
 import numpy as np
 from pathlib import Path
 
-from src.preprocess import load_and_preprocess, segment_leaf, extract_all_features
+from preprocess import load_and_preprocess, segment_leaf, extract_all_features
 
 
 
@@ -46,7 +46,7 @@ def load_dataset(data_dir="data/leaves"):
                 print(f'skip {img_path.name}: {e}')
                 skipped += 1
 
-    print(f"loaded: {len(X)}  |  skipped: {skipped}")
+    #print(f"loaded: {len(X)}  |  skipped: {skipped}")
     return  np.array(X), np.array(y), np.array(groups)
 
 
